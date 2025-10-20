@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+
+  #Main app
+  app:
+    image: arka-app-image:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arka-app
+    ports:
+      - "8080:8001"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://arka-mysql:3306/arkadb
+      - SPRING_DATASOURCE_USERNAME=arkauser
+      - SPRING_DATASOURCE_PASSWORD=Clave2025*
+      - SPRING_PROFILES_ACTIVE=dev
+    networks:
+      - arka-network
+
+    depends_on:
+      - my-sql
+
+  #Database of the app
+  my-sql:
+    image: mysql:8.0
+    container_name: arka-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: arkadb
+      MYSQL_USER: arkauser
+      MYSQL_PASSWORD: Clave2025*
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - arka-network
+
+#Network shared by the services app and my-sql
+networks:
+  arka-network:
+    driver: bridge
+    name: arka-app-network
+
+#Volume for persisting MySQL data
+volumes:
+  mysql-data:
+    driver: local
