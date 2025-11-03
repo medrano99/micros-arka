@@ -6,9 +6,7 @@ import com.arka.arka0003.infrastructure.adapter.in.web.dto.OrderDto;
 import com.arka.arka0003.infrastructure.adapter.in.web.mapper.OrderWebMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,14 +16,21 @@ import java.util.List;
 public class OrderController {
 
     private final OrderUseCase orderUseCase;
-    private final OrderWebMapper orderWebMapper;
+    private final OrderWebMapper mapper;
 
     @GetMapping
     public ResponseEntity<List<OrderDto>> getAllOrders(){
         List<Order> orders= orderUseCase.getAllOrders();
-        List<OrderDto> ordersDto = orders.stream()
-                .map(orderWebMapper::toDto)
-                .toList();
-        return ResponseEntity.ok().body(ordersDto);
+        List<OrderDto> dtoOrders = mapper.toDtoList(orders);
+        return ResponseEntity.ok().body(dtoOrders);
     }
+
+    @PostMapping()
+    public ResponseEntity<OrderDto> createOrder(@RequestBody OrderDto orderDto){
+        Order newOrder = orderUseCase.createOrder(mapper.toDomain(orderDto));
+        OrderDto dtoOrder = mapper.toDto(newOrder);
+        return ResponseEntity.ok().body(dtoOrder);
+    }
+
+
 }

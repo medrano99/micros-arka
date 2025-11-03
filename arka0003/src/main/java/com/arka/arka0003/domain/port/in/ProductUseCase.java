@@ -14,6 +14,8 @@ public interface ProductUseCase {
     List<Product> searchProductsByName(String name);
     List<Product> getProductsByPriceRange(BigDecimal min, BigDecimal max);
     List<Product> getAllProductsSorted();
+    Boolean checkProductStock(List<Long> idProducts);
+    void reduceProductStock(List<Long> idProducts);
 
 
 }

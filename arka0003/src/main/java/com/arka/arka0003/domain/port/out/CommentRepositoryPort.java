@@ -12,4 +12,5 @@ public interface CommentRepositoryPort {
     void deleteById(Long id);
     boolean existsById(Long id);
     List<Comment> findByProductId(Long productId);
+
 }

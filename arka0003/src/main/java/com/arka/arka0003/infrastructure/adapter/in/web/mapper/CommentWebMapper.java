@@ -2,9 +2,11 @@ package com.arka.arka0003.infrastructure.adapter.in.web.mapper;
 
 import com.arka.arka0003.domain.model.Comment;
 import com.arka.arka0003.infrastructure.adapter.in.web.dto.CommentDto;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Component
 public class CommentWebMapper {
 
     public CommentDto toDto(Comment domain) {

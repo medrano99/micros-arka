@@ -45,6 +45,15 @@ public class ProductPersistenceAdapter implements ProductRepositoryPort {
     }
 
     @Override
+    public void saveAll(List<Product> products) {
+        List<ProductEntity> entities = products.stream()
+                .map(mapper::toEntity)
+                .collect(Collectors.toList());
+        repository.saveAll(entities);
+
+    }
+
+    @Override
     public void deleteById(Long id) {
         repository.deleteById(id);
     }

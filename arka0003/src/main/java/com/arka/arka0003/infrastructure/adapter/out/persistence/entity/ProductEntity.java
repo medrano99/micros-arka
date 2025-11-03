@@ -1,5 +1,6 @@
 package com.arka.arka0003.infrastructure.adapter.out.persistence.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -39,6 +40,7 @@ public class ProductEntity {
     @Column
     private Integer stock;
 
+    @JsonBackReference
     @OneToMany(mappedBy = "producto")
     private List<CommentEntity> comentarios;
 

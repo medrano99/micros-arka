@@ -1,0 +1,13 @@
+spring:
+    application:
+        name: micro-cart
+    data:
+        mongodb:
+            host: localhost
+            port: 27017
+            database: micro-cart-db
+            #uri: mongodb://localhost:27017/micro-cart-db
+
+server:
+    port: 8091
+

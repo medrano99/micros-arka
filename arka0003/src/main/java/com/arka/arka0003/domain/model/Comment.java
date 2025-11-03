@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 public class Comment {
 
     private Long id;
-    //private Customer author;
+    private Product product;
     private int rating;
     private LocalDateTime createdAt;
     private String content;

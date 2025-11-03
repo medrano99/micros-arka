@@ -1,5 +1,6 @@
 package com.arka.arka0003.infrastructure.adapter.out.persistence.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,6 +20,7 @@ public class CommentEntity {
     @Column(name = "comentario_id")
     private Long comentarioId;
 
+    @JsonManagedReference
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "producto_id")
     private ProductEntity producto;

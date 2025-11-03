@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class ProductMapper {
 
     private final CategoryMapper categoryMapper;
-    private final CommentMapper commentMapper;
+    //private final CommentMapper commentMapper;
 
 
 
@@ -28,6 +28,7 @@ public class ProductMapper {
         product.setPrecioUnitario(entity.getPrecioUnitario());
         product.setStock(entity.getStock());
 
+        /**
         if (entity.getComentarios() != null) {
             product.setComentarios(
                     entity.getComentarios().stream()
@@ -35,6 +36,7 @@ public class ProductMapper {
                             .toList()
             );
         }
+        **/
 
         return product;
     }

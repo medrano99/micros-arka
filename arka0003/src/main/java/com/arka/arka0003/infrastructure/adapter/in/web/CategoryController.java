@@ -3,13 +3,11 @@ package com.arka.arka0003.infrastructure.adapter.in.web;
 import com.arka.arka0003.domain.model.Category;
 import com.arka.arka0003.domain.port.in.CategoryUseCase;
 import com.arka.arka0003.infrastructure.adapter.in.web.dto.CategoryDto;
-import com.arka.arka0003.infrastructure.adapter.in.web.dto.CommentDto;
 import com.arka.arka0003.infrastructure.adapter.in.web.mapper.CategoryWebMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/categorias")
@@ -39,8 +37,6 @@ public class CategoryController {
             return ResponseEntity.notFound().build();
         }
     }
-
-
 
     @PostMapping
     public ResponseEntity<CategoryDto> createCategory(@RequestBody CategoryDto dto) {

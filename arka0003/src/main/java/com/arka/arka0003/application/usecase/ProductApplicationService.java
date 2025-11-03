@@ -88,6 +88,30 @@ public class ProductApplicationService implements ProductUseCase {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public Boolean checkProductStock(List<Long> idProducts) {
+        List<Product> products = List.of(idProducts.stream()
+                .map(this::getProductById).toArray(Product[]::new));
+
+        return products.stream()
+                .map(p ->p != null && p.isAvailable())
+                .reduce(true,(a,b)->a&&b);
+    }
+
+    @Override
+    public void reduceProductStock(List<Long> idProducts) {
+        List<Product> products = List.of(idProducts.stream()
+                .map(this::getProductById ) .toArray(Product[]::new));
+        List<Product> updatedProducts = products.stream()
+                .peek(p -> p.reduceStock(1)) // Assuming reducing stock by 1 for each product
+                .collect(Collectors.toList());
+        productRepository.saveAll(updatedProducts);
+
+
+
+    }
+
+
     /**
      * Domain validation logic for Product
      */

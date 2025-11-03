@@ -5,6 +5,8 @@ import com.arka.arka0003.domain.model.Product;
 import com.arka.arka0003.infrastructure.adapter.in.web.dto.OrderDto;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class OrderWebMapper {
 
@@ -42,5 +44,9 @@ public class OrderWebMapper {
         // which is not handled in this simple mapping. This is a placeholder.
 
         return order;
+    }
+
+    public List<OrderDto> toDtoList(List<Order> domainList){
+        return domainList.stream().map(this::toDto).toList();
     }
 }

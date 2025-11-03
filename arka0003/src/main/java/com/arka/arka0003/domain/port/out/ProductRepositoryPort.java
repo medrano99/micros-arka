@@ -9,6 +9,7 @@ public interface ProductRepositoryPort {
     List<Product> findAll();
     Optional<Product> findById(Long id);
     Product save(Product product);
+    void saveAll(List<Product> products);
     void deleteById(Long id);
     List<Product> findByCategoriaNombre(String categoriaNombre);
     List<Product> findByNombreContainingIgnoreCase(String nombre);

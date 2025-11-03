@@ -104,4 +104,25 @@ public class ProductController {
             return ResponseEntity.badRequest().build();
         }
     }
+
+    @PostMapping("check-stock")
+    public ResponseEntity<Boolean>checkProductStock(@RequestBody List<Long> productIds){
+        try {
+            productUseCase.checkProductStock(productIds);
+            return ResponseEntity.ok().body(Boolean.TRUE);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Boolean.FALSE);
+        }
+    }
+
+    @PostMapping("reduce-stock")
+    public ResponseEntity<Void> reduceProductStock(@RequestBody List<Long> productIds) {
+        try {
+            productUseCase.reduceProductStock(productIds);
+            return ResponseEntity.ok().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+    }
 }

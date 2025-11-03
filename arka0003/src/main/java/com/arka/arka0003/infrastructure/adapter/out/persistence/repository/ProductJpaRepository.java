@@ -11,7 +11,6 @@ import java.util.List;
 public interface ProductJpaRepository extends JpaRepository<ProductEntity, Long> {
 
     List<ProductEntity> findByCategoriaNombre(String categoriaNombre);
-
     List<ProductEntity> findByNombreContainingIgnoreCase(String nombre);
 
     @Query("SELECT p FROM ProductEntity p WHERE p.precioUnitario BETWEEN :min AND :max")

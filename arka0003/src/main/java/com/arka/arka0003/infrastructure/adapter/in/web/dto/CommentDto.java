@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class CommentDto {
-
     //private String autor;
     private int calificacion;
     private LocalDateTime fechaCreacion;

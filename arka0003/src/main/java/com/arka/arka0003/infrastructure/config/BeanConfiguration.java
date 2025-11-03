@@ -35,9 +35,11 @@ public class BeanConfiguration {
     public OrderUseCase orderUseCase(OrderRepositoryPort orderRepository) {
         return new OrderApplicationService(orderRepository);
     }
+
     @Bean
-    public CommentUseCase commentUseCase(CommentRepositoryPort commentRepository){
-        return new CommentApplicationService(commentRepository);
+    public CommentUseCase commentUseCase(CommentRepositoryPort commentRepository,
+                                         ProductRepositoryPort productRepository) {
+        return new CommentApplicationService(commentRepository, productRepository);
     }
 
     /**

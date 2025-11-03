@@ -11,4 +11,5 @@ public interface CommentUseCase {
     Comment updateComment(Long id, Comment comment);
     void deleteComment(Long id);
     List<Comment> getCommentsByProductId(Long productId);
+    Comment createCommentForProductId(Long productId, Comment comment);
 }

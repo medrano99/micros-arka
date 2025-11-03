@@ -1,11 +1,12 @@
 package com.arka.arka0003.infrastructure.adapter.out.persistence;
 
 import com.arka.arka0003.domain.model.Comment;
+
 import com.arka.arka0003.domain.port.out.CommentRepositoryPort;
 import com.arka.arka0003.infrastructure.adapter.out.persistence.entity.CommentEntity;
-import com.arka.arka0003.infrastructure.adapter.out.persistence.entity.ProductEntity;
 import com.arka.arka0003.infrastructure.adapter.out.persistence.mapper.CommentMapper;
 import com.arka.arka0003.infrastructure.adapter.out.persistence.repository.CommentJpaRepository;
+import com.arka.arka0003.infrastructure.adapter.out.persistence.repository.ProductJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -18,7 +19,6 @@ public class CommentPersistenceAdapter implements CommentRepositoryPort {
 
     private final CommentJpaRepository jpaRepository;
     private final CommentMapper mapper;
-
 
     @Override
     public List<Comment> findAll() {
@@ -39,7 +39,7 @@ public class CommentPersistenceAdapter implements CommentRepositoryPort {
 
     @Override
     public void deleteById(Long id) {
-
+        jpaRepository.deleteById(id);
     }
 
     @Override
@@ -49,7 +49,9 @@ public class CommentPersistenceAdapter implements CommentRepositoryPort {
 
     @Override
     public List<Comment> findByProductId(Long productId) {
-        List<CommentEntity> comments  = jpaRepository.findByProductId(productId);
+        List<CommentEntity> comments  = jpaRepository.findCommentsByProductId(productId);
         return mapper.toDomainList(comments);
     }
+
+
 }
